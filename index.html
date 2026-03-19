@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ALPHA LEGEND TECH | ADS MAKER</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* 🌌 الألوان الرسمية الفخمة */
+            --bg-deep: #05010d; /* بنفسجي ليلي داكن جداً */
+            --panel-bg: rgba(14, 5, 30, 0.85);
+            --accent-cyan: #38bdf8;
+            --accent-purple: #8b5cf6;
+            --grid-color: rgba(56, 189, 248, 0.04);
+            --main-grad: linear-gradient(135deg, #38bdf8 0%, #8b5cf6 100%);
+            --glow-cyan: 0 0 20px rgba(56, 189, 248, 0.4);
+        }
+
+        body {
+            font-family: 'Tajawal', 'Inter', sans-serif;
+            background-color: var(--bg-deep);
+            color: #f1f5f9;
+            margin: 0;
+            min-height: 100vh;
+            /* 🖥️ الشبكة الرقمية المربعة الهادئة */
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-attachment: fixed;
+        }
+
+        /* 🟦 اللوجو ALT المتوهج - نسخة طبق الأصل من IMG_0300 */
+        .alt-official-logo {
+            width: 72px; height: 72px;
+            background: #110729;
+            border: 1.5px solid rgba(56, 189, 248, 0.4);
+            border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            position: relative;
+            /* توهج النيون المطلوب */
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.3), inset 0 0 10px rgba(56, 189, 248, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .alt-official-logo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 35px rgba(56, 189, 248, 0.5);
+        }
+        .alt-official-logo span {
+            font-family: 'Cairo', sans-serif;
+            font-size: 28px; font-weight: 900;
+            background: linear-gradient(to bottom, #7dd3fc, #38bdf8);
+            -webkit-background-clip: text; color: transparent;
+            letter-spacing: -1.5px;
+            filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.5));
+        }
+
+        /* ✨ تدرج "الأسطورة" */
+        .legend-gradient {
+            background: var(--main-grad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 900;
+        }
+
+        /* واجهة الدخول */
+        #authOverlay {
+            position: fixed; inset: 0; z-index: 9999;
+            background-color: var(--bg-deep);
+            display: flex; align-items: center; justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: var(--panel-bg);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 28px;
+            width: 100%; max-width: 380px;
+            padding: 30px; text-align: center;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 60px rgba(0,0,0,0.9);
+        }
+
+        .btn-modern {
+            background: var(--main-grad);
+            color: #fff; font-weight: 800;
+            border-radius: 14px; transition: 0.3s ease;
+            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.2);
+        }
+        .btn-modern:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .input-modern {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            color: #fff; border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        /* الكروت المتراصة */
+        .compact-panel {
+            background: rgba(18, 8, 38, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 22px;
+            backdrop-filter: blur(12px);
+        }
+
+        #mainContent { display: none; }
+
+        .preview-zone {
+            width: 100%; aspect-ratio: 1/1;
+            background-color: #000; border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            position: relative; border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+        }
+
+        .label-group { margin-bottom: 8px; }
+        .en-label { font-size: 10px; font-weight: 800; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 1.2px; }
+        .ar-label { font-size: 13px; font-weight: 700; color: #cbd5e1; }
+
+        .spinner {
+            width: 45px; height: 45px;
+            border: 3px solid rgba(56, 189, 248, 0.1);
+            border-top-color: var(--accent-cyan);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        #processingCanvas { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- 🛑 شاشة التحقق الرسمية -->
+    <div id="authOverlay">
+        <div class="auth-card">
+            <div class="alt-official-logo mb-6 mx-auto">
+                <span>ALT</span>
+            </div>
+            <h1 class="text-xl font-black mb-1 text-white uppercase tracking-tight">Alpha Legend Tech</h1>
+            <div class="flex flex-col gap-0.5 mb-8">
+                <span class="text-xs text-sky-400 font-black uppercase tracking-widest">Subscription System</span>
+                <span class="text-sm text-gray-500 font-bold">نخبة <span class="legend-gradient">الأسطورة</span> للحلول الرقمية</span>
+            </div>
+            
+            <div class="space-y-4">
+                <input type="text" id="licenseKeyInput" class="input-modern w-full p-3.5 text-center tracking-[4px] text-lg font-bold" placeholder="رمز الدخول">
+                <button onclick="validateLicense()" class="btn-modern w-full py-4 text-xs flex flex-col items-center gap-0.5">
+                    <span class="font-black tracking-widest">VALIDATE LICENSE</span>
+                    <span class="opacity-70 font-bold text-[10px]">تفعيل تصريح الدخول</span>
+                </button>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-white/5">
+                <a href="https://wa.me/967778434915" target="_blank" class="text-gray-500 text-[10px] font-black hover:text-sky-400 transition-all flex items-center justify-center gap-2">
+                    <span class="w-1.5 h-1.5 bg-sky-500 rounded-full animate-pulse"></span>
+                    CONTACT SUPPORT / تواصل مع الدعم الفني
+                </a>
+            </div>
+            
+            <div id="loginError" class="hidden mt-4 text-red-400 text-[10px] font-bold bg-red-950/20 p-2 rounded-lg">الرمز غير صحيح</div>
+        </div>
+    </div>
+
+    <!-- ✅ تطبيق صانع الإعلانات المطور (V6) -->
+    <div id="mainContent" class="max-w-[1150px] mx-auto p-4 lg:p-8 animate-in fade-in duration-700">
+        <canvas id="processingCanvas" width="1080" height="1080"></canvas>
+
+        <header class="flex justify-between items-center mb-8 border-b border-white/5 pb-5">
+            <div class="flex items-center gap-5">
+                <div class="alt-official-logo !w-14 !h-14 !border-none !shadow-none">
+                    <span>ALT</span>
+                </div>
+                <div>
+                    <h2 class="text-lg md:text-2xl font-black text-white tracking-tighter uppercase leading-none">ALPHA LEGEND <span class="legend-gradient">ADS MAKER</span></h2>
+                    <p class="text-gray-400 text-[11px] font-bold mt-2 leading-none uppercase">
+                        نخبة <span class="legend-gradient">الأسطورة</span> للحلول الرقمية والذكاء الاصطناعي
+                    </p>
+                </div>
+            </div>
+            <div class="flex flex-col items-end gap-1.5">
+                <button onclick="logout()" class="text-gray-500 text-[9px] font-black px-4 py-1.5 border border-white/10 rounded-lg hover:bg-red-500/10 hover:text-red-400 transition-all">EXIT / خروج</button>
+                <div class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                    <p id="expiryStatus" class="text-emerald-500/80 text-[8px] font-bold uppercase tracking-widest"></p>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- لوحة التحكم المتراصة -->
+            <div class="lg:col-span-4 space-y-5">
+                <div class="compact-panel p-7 shadow-2xl">
+                    <div class="label-group">
+                        <span class="en-label">1. Client Logo (PNG)</span>
+                        <span class="ar-label block">١. رفع شعار العميل (حصراً PNG)</span>
+                    </div>
+                    
+                    <label class="w-full h-24 border-2 border-dashed border-white/5 rounded-xl flex items-center justify-center cursor-pointer bg-black/20 hover:border-sky-500/30 transition-all relative group mb-6 overflow-hidden">
+                        <div class="text-center group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6 mx-auto mb-1 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+                            <span class="text-gray-600 text-[9px] font-black uppercase tracking-widest tracking-tighter">Upload File</span>
+                        </div>
+                        <img id="logoPreview" class="hidden absolute inset-0 w-full h-full object-contain p-3 z-10 bg-[#05010d]/98">
+                        <input type="file" id="logoUpload" accept="image/png" class="hidden" onchange="handleLogoUpdate(event)">
+                    </label>
+
+                    <div class="label-group">
+                        <span class="en-label">2. Ad Description</span>
+                        <span class="ar-label block">٢. وصف التصميم (باللغة الإنجليزية)</span>
+                    </div>
+                    <textarea id="aiPrompt" class="input-modern w-full p-4 h-28 resize-none text-xs leading-relaxed mb-6" placeholder="Example: Futuristic tech ad with neon nodes..."></textarea>
+
+                    <button id="generateBtn" onclick="runAdComposer()" class="btn-modern w-full py-4 text-xs flex flex-col items-center gap-0.5 shadow-xl">
+                        <span class="font-black tracking-[2px]">GENERATE MASTERPIECE</span>
+                        <span class="opacity-70 font-bold">بدء توليد التصميم الإعلاني</span>
+                    </button>
+                </div>
+                
+                <div class="text-center opacity-20">
+                    <p class="text-[8px] font-black uppercase tracking-[5px]">Alpha Legend Intelligence</p>
+                </div>
+            </div>
+
+            <!-- منطقة المعاينة الفخمة -->
+            <div class="lg:col-span-8">
+                <div class="compact-panel p-5 shadow-2xl">
+                    <div class="flex justify-between items-center mb-5 px-1">
+                        <div class="flex flex-col">
+                            <span class="en-label !text-[9px]">Live Preview</span>
+                            <span class="ar-label !text-[12px]">معاينة اللوحة المستلمة</span>
+                        </div>
+                        <button id="downloadBtn" onclick="saveToGallery()" disabled class="bg-emerald-600 hover:bg-emerald-500 text-white px-7 py-2.5 rounded-full text-[10px] font-black disabled:opacity-5 transition-all shadow-lg flex items-center gap-2">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                            <span>SAVE TO GALLERY / حفظ التصميم</span>
+                        </button>
+                    </div>
+                    
+                    <div class="preview-zone">
+                        <div id="loadingState" class="hidden absolute inset-0 bg-black/95 z-50 flex flex-col items-center justify-center rounded-xl border border-white/5 backdrop-blur-md">
+                            <div class="spinner"></div>
+                            <p id="stepDesc" class="mt-5 text-sky-400 text-[10px] font-black uppercase tracking-[4px] animate-pulse text-center">
+                                Alpha AI Rendering<br><span class="opacity-50 text-[8px]">يتم الآن رسم اللوحة بالكامل</span>
+                            </p>
+                        </div>
+                        <img id="resultImagePreview" class="w-full h-full object-contain hidden rounded-lg">
+                        <div id="idleMsg" class="text-center opacity-5 select-none">
+                            <div class="alt-official-logo !w-28 !h-28 !bg-transparent !border-white/5 !shadow-none mb-4">
+                                <span class="!text-5xl">ALT</span>
+                            </div>
+                            <p class="font-black text-3xl tracking-[18px] italic uppercase">READY</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- 🔐 نظام التصاريح (30+40+30 = 100 كود) ---
+        const LICENSE_DB = {};
+        ["ALT-3D-K982","ALT-3D-L122","ALT-3D-M763","ALT-3D-P001","ALT-3D-X554","ALT-3D-Z998","ALT-3D-B441","ALT-3D-V772","ALT-3D-N339","ALT-3D-Q110","ALT-3D-W883","ALT-3D-R447","ALT-3D-T901","ALT-3D-Y612","ALT-3D-U445","ALT-3D-I009","ALT-3D-O121","ALT-3D-S778","ALT-3D-G442","ALT-3D-H001","ALT-3D-J993","ALT-3D-K448","ALT-3D-E115","ALT-3D-R990","ALT-3D-T441","ALT-3D-Y223","ALT-3D-U778","ALT-3D-I112","ALT-3D-O994","ALT-3D-A331"].forEach(k => LICENSE_DB[k] = 3);
+        ["ALT-10D-X112","ALT-10D-Z887","ALT-10D-V332","ALT-10D-B994","ALT-10D-N551","ALT-10D-Q442","ALT-10D-W001","ALT-10D-R773","ALT-10D-T118","ALT-10D-Y994","ALT-10D-U442","ALT-10D-I001","ALT-10D-O773","ALT-10D-S118","ALT-10D-G994","ALT-10D-H442","ALT-10D-J001","ALT-10D-K773","ALT-10D-L118","ALT-10D-M994","ALT-10D-P442","ALT-10D-A001","ALT-10D-S773","ALT-10D-D118","ALT-10D-F994","ALT-10D-G442","ALT-10D-H001","ALT-10D-J773","ALT-10D-K118","ALT-10D-L994","ALT-10D-M442","ALT-10D-Z001","ALT-10D-C773","ALT-10D-X118","ALT-10D-V994","ALT-10D-B442","ALT-10D-N001","ALT-10D-M773","ALT-10D-L118","ALT-10D-K994"].forEach(k => LICENSE_DB[k] = 10);
+        ["ALT-30D-PREM1","ALT-30D-PREM2","ALT-30D-PREM3","ALT-30D-PREM4","ALT-30D-PREM5","ALT-30D-GOLD1","ALT-30D-GOLD2","ALT-30D-GOLD3","ALT-30D-GOLD4","ALT-30D-GOLD5","ALT-30D-VIP01","ALT-30D-VIP02","ALT-30D-VIP03","ALT-30D-VIP04","ALT-30D-VIP05","ALT-30D-STAR1","ALT-30D-STAR2","ALT-30D-STAR3","ALT-30D-STAR4","ALT-30D-STAR5","ALT-30D-LEG01","ALT-30D-LEG02","ALT-30D-LEG03","ALT-30D-LEG04","ALT-30D-LEG05","ALT-30D-ELT01","ALT-30D-ELT02","ALT-30D-ELT03","ALT-30D-ELT04","ALT-30D-ELT05"].forEach(k => LICENSE_DB[k] = 30);
+
+        const apiKey = ""; // ⚠️ ضع مفتاحك هنا للاستضافة الرسمية
+
+        function validateLicense() {
+            const val = document.getElementById('licenseKeyInput').value.trim();
+            if (LICENSE_DB[val]) {
+                const s = { key: val, expires: new Date().getTime() + (LICENSE_DB[val] * 24 * 60 * 60 * 1000) };
+                localStorage.setItem('alt_pro_v6_session', JSON.stringify(s));
+                checkAuth();
+            } else { document.getElementById('loginError').classList.remove('hidden'); }
+        }
+
+        function checkAuth() {
+            const s = JSON.parse(localStorage.getItem('alt_pro_v6_session'));
+            if (s && new Date().getTime() < s.expires) {
+                document.getElementById('authOverlay').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                const rem = Math.ceil((s.expires - new Date().getTime()) / 86400000);
+                document.getElementById('expiryStatus').innerText = `LICENSE: ${rem} DAYS / الأيام: ${rem}`;
+            }
+        }
+
+        function logout() { localStorage.removeItem('alt_pro_v6_session'); location.reload(); }
+        window.onload = checkAuth;
+
+        let rawLogo = null; let finalImage = null;
+
+        function handleLogoUpdate(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX = 400; let w = img.width, h = img.height;
+                    if (w > h && w > MAX) { h *= MAX / w; w = MAX; } else if (h > MAX) { w *= MAX / h; h = MAX; }
+                    canvas.width = w; canvas.height = h;
+                    const ctx = canvas.getContext('2d'); ctx.drawImage(img, 0, 0, w, h);
+                    const dataUrl = canvas.toDataURL('image/png');
+                    document.getElementById('logoPreview').src = dataUrl;
+                    document.getElementById('logoPreview').classList.remove('hidden');
+                    rawLogo = dataUrl.split(',')[1];
+                }
+                img.src = e.target.result;
+            }
+            reader.readAsDataURL(file);
+        }
+
+        async function runAdComposer() {
+            const prompt = document.getElementById('aiPrompt').value.trim();
+            if (!prompt) return;
+            const loader = document.getElementById('loadingState');
+            const preview = document.getElementById('resultImagePreview');
+            const btn = document.getElementById('generateBtn');
+
+            try {
+                btn.disabled = true; loader.classList.remove('hidden'); preview.classList.add('hidden');
+                
+                // 1. استخدام محرك Gemini 2.5 للتحليل والتخطيط (يمنع الخطأ 401)
+                const analyzeUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+                let payload = {
+                    contents: [{ role: "user", parts: [{ text: "Art Director: The brief is " + prompt + ". Design a high-end royal tech visual. Return JSON with 'image_prompt' (English) and 'logo_position' (top_left, top_right, bottom_left, or bottom_right)." }] }],
+                    generationConfig: { responseMimeType: "application/json" }
+                };
+                if (rawLogo) payload.contents[0].parts.push({ inlineData: { mimeType: "image/png", data: rawLogo } });
+
+                const res1 = await fetch(analyzeUrl, { method:'POST', body:JSON.stringify(payload)});
+                const data1 = await res1.json();
+                const aiData = JSON.parse(data1.candidates[0].content.parts[0].text);
+
+                // 2. استخدام Imagen 4.0 للرسم (أعلى جودة)
+                const genUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`;
+                const res2 = await fetch(genUrl, { method:'POST', body:JSON.stringify({
+                    instances: [{ prompt: aiData.image_prompt + " (Professional 8k artwork, flawless English typography, cinematic royal lighting, masterclass design)" }],
+                    parameters: { sampleCount: 1 }
+                })});
+                const data2 = await res2.json();
+                const bg = `data:image/jpeg;base64,${data2.predictions[0].bytesBase64Encoded}`;
+
+                // 3. الدمج المحلي للشعار
+                if (rawLogo) { await mixLogo(bg, aiData.logo_position); } 
+                else { finalImage = bg; preview.src = finalImage; }
+
+                preview.classList.remove('hidden'); loader.classList.add('hidden');
+                document.getElementById('downloadBtn').disabled = false; btn.disabled = false;
+            } catch (err) {
+                console.error(err); loader.classList.add('hidden'); btn.disabled = false;
+                alert("Error: Check API Key or Network.");
+            }
+        }
+
+        async function mixLogo(bg, pos) {
+            const canvas = document.getElementById('processingCanvas');
+            const ctx = canvas.getContext('2d');
+            const bgImg = new Image(); bgImg.src = bg;
+            await new Promise(r => bgImg.onload = r);
+            ctx.drawImage(bgImg, 0, 0, 1080, 1080);
+            const logo = new Image(); logo.src = `data:image/png;base64,${rawLogo}`;
+            await new Promise(r => logo.onload = r);
+            const w = 220; const h = logo.height * (w/logo.width);
+            let x = 60, y = 60;
+            if(pos.includes('right')) x = 1080 - w - 60;
+            if(pos.includes('bottom')) y = 1080 - h - 60;
+            ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 30;
+            ctx.drawImage(logo, x, y, w, h);
+            finalImage = canvas.toDataURL('image/jpeg', 0.95);
+            document.getElementById('resultImagePreview').src = finalImage;
+        }
+
+        function saveToGallery() {
+            const a = document.createElement('a');
+            a.href = finalImage; a.download = `ALT_MASTERPIECE_${Date.now()}.jpg`;
+            a.click();
+        }
+    </script>
+</body>
+</html>
